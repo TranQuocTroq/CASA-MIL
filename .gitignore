@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data & model artifacts (never commit patient data or large binaries)
+data/
+results/
+weights/
+*.pt
+*.pth
+*.nii
+*.nii.gz
+*.csv
+!data/**/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

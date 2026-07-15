@@ -1,0 +1,9 @@
+torch>=2.0
+numpy
+pandas
+scikit-learn
+scikit-multilearn
+nibabel
+open_clip_torch
+Pillow
+PyYAML
