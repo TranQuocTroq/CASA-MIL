@@ -1,0 +1,72 @@
+<svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrowS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1020" height="460" fill="#ffffff"/>
+
+  <rect x="30" y="30" width="220" height="60" rx="8" fill="#e8f0fe" stroke="#3b6fd6" stroke-width="1.5"/>
+  <text x="140" y="55" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2a44">Full dataset</text>
+  <text x="140" y="73" text-anchor="middle" font-size="11" fill="#5b6472">all patient cases</text>
+
+  <line x1="250" y1="60" x2="320" y2="60" stroke="#5b6472" stroke-width="1.5" marker-end="url(#arrowS)"/>
+  <text x="285" y="48" text-anchor="middle" font-size="10" font-style="italic" fill="#5b6472">iterative stratification</text>
+  <text x="285" y="90" text-anchor="middle" font-size="10" fill="#5b6472">run once, seed fixed</text>
+
+  <rect x="320" y="15" width="260" height="90" rx="8" fill="#eaf7ee" stroke="#2f9e58" stroke-width="1.5"/>
+  <text x="450" y="40" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2a44">K fixed test folds</text>
+  <text x="450" y="58" text-anchor="middle" font-size="10.5" fill="#5b6472">mutually exclusive,</text>
+  <text x="450" y="74" text-anchor="middle" font-size="10.5" fill="#5b6472">union covers 100% of cases,</text>
+  <text x="450" y="90" text-anchor="middle" font-size="10.5" fill="#5b6472">reused by every experiment</text>
+
+  <line x1="450" y1="105" x2="450" y2="140" stroke="#5b6472" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+  <text x="450" y="128" text-anchor="middle" font-size="10.5" fill="#5b6472">for each outer fold:</text>
+
+  <!-- Per-fold breakdown -->
+  <rect x="240" y="140" width="150" height="55" rx="8" fill="#eaf7ee" stroke="#2f9e58" stroke-width="1.5"/>
+  <text x="315" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2a44">Test set</text>
+  <text x="315" y="180" text-anchor="middle" font-size="10" fill="#5b6472">fixed, held out</text>
+
+  <rect x="410" y="140" width="150" height="55" rx="8" fill="#fdf3d6" stroke="#c79a1e" stroke-width="1.5"/>
+  <text x="485" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2a44">Val set</text>
+  <text x="485" y="180" text-anchor="middle" font-size="10" fill="#5b6472">fixed, stratified</text>
+
+  <rect x="580" y="140" width="150" height="55" rx="8" fill="#f1eafd" stroke="#7c4fd6" stroke-width="1.5"/>
+  <text x="655" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2a44">Train pool</text>
+  <text x="655" y="180" text-anchor="middle" font-size="10" fill="#5b6472">remaining cases</text>
+
+  <line x1="450" y1="140" x2="315" y2="140" stroke="#5b6472" stroke-width="1.5" marker-end="url(#arrowS)"/>
+  <line x1="450" y1="140" x2="485" y2="140" stroke="#5b6472" stroke-width="1.5" marker-end="url(#arrowS)"/>
+  <line x1="450" y1="140" x2="655" y2="140" stroke="#5b6472" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+  <line x1="655" y1="195" x2="655" y2="230" stroke="#5b6472" stroke-width="1.5" marker-end="url(#arrowS)"/>
+  <text x="655" y="220" text-anchor="middle" font-size="10" font-style="italic" fill="#5b6472">select_kshot_train()</text>
+
+  <rect x="530" y="230" width="250" height="65" rx="8" fill="#f1eafd" stroke="#7c4fd6" stroke-width="1.5"/>
+  <text x="655" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2a44">4-shot train set</text>
+  <text x="655" y="270" text-anchor="middle" font-size="10.5" fill="#5b6472">4 cases / class, single-label</text>
+  <text x="655" y="286" text-anchor="middle" font-size="10.5" fill="#5b6472">cases prioritized first</text>
+
+  <line x1="655" y1="295" x2="655" y2="330" stroke="#5b6472" stroke-width="1.5" marker-end="url(#arrowS)"/>
+  <text x="655" y="320" text-anchor="middle" font-size="10" font-style="italic" fill="#5b6472">extend to k=8, same pool</text>
+
+  <rect x="530" y="330" width="250" height="65" rx="8" fill="#f1eafd" stroke="#7c4fd6" stroke-width="1.5"/>
+  <text x="655" y="353" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2a44">8-shot train set</text>
+  <text x="655" y="370" text-anchor="middle" font-size="10.5" fill="#5b6472">8 cases / class,</text>
+  <text x="655" y="386" text-anchor="middle" font-size="10.5" fill="#5b6472">strictly contains the 4-shot set</text>
+
+  <!-- repeats note -->
+  <rect x="800" y="230" width="190" height="165" rx="8" fill="#fdeee8" stroke="#d6753b" stroke-width="1.5"/>
+  <text x="895" y="255" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2a44">--n_fewshot_repeats</text>
+  <text x="895" y="275" text-anchor="middle" font-size="10.5" fill="#5b6472">re-draw 4-/8-shot sets</text>
+  <text x="895" y="291" text-anchor="middle" font-size="10.5" fill="#5b6472">with new seeds, from the</text>
+  <text x="895" y="307" text-anchor="middle" font-size="10.5" fill="#5b6472">same train pool</text>
+  <text x="895" y="330" text-anchor="middle" font-size="10.5" fill="#5b6472">test &amp; val sets stay</text>
+  <text x="895" y="346" text-anchor="middle" font-size="10.5" fill="#5b6472">fixed across repeats</text>
+  <text x="895" y="368" text-anchor="middle" font-size="10.5" fill="#5b6472">&#8594; measures selection</text>
+  <text x="895" y="384" text-anchor="middle" font-size="10.5" fill="#5b6472">variance</text>
+
+  <line x1="780" y1="312" x2="800" y2="312" stroke="#5b6472" stroke-width="1.2" stroke-dasharray="4,3"/>
+</svg>

@@ -26,27 +26,11 @@ offline, by a frozen visual encoder). At training time, CASA-MIL:
    `P(disease) = P(disease) × (1 − P(Normal))`.
 6. **Focal loss** plus a clinical consistency penalty for training.
 
+![CASA-MIL model architecture](assets/model_architecture.svg)
+
 ## Pipeline
 
-```
-raw DICOM
-   │  skull_strip.py            (dcm2niix + SynthStrip)
-   ▼
-skull-stripped NIfTI
-   │  extract_image_features.py (UniMed-CLIP ViT-L/14 visual encoder)
-   ▼
-per-case slice features (.pt)         text anchors (.pt)
-   │                                  ▲
-   │                          extract_text_anchors.py (UniMed-CLIP text encoder)
-   │
-   │  create_splits.py (fixed multi-label stratified folds + few-shot sampling)
-   ▼
-train / val / test split CSVs
-   │
-   │  main.py (6-fold cross-validation training + evaluation)
-   ▼
-checkpoints/ + summary.json
-```
+![Pipeline overview](assets/pipeline_overview.svg)
 
 ## Repository structure
 
@@ -115,6 +99,8 @@ python preprocess/extract_text_anchors.py \
 ```
 
 ### 4. Build few-shot cross-validation splits
+
+![Few-shot cross-validation splitting](assets/fewshot_splitting.svg)
 
 ```bash
 python preprocess/create_splits.py \
