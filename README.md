@@ -6,7 +6,9 @@ text anchors** for each pathology class, so the model can be trained with very f
 cases per class (4-shot / 8-shot) while still aligning visual and semantic representations.
 
 Target classes: `Normal`, `WMH`, `Atrophy`, `Old_Lesion`, `Special`.
+## Pipeline
 
+![Pipeline overview](assets/pipeline_overview.jpg)
 ## How it works
 
 Each patient case is treated as a *bag* of slice-level feature vectors (extracted once,
@@ -40,9 +42,6 @@ At training time, CASA-MIL:
 
 6. **Focal loss** plus a clinical consistency penalty for training.
 
-## Pipeline
-
-![Pipeline overview](assets/pipeline_overview.jpg)
 
 ## Repository structure
 
@@ -112,13 +111,11 @@ python preprocess/extract_text_anchors.py \
 
 ### 4. Build few-shot cross-validation splits
 
-![Few-shot cross-validation splitting](assets/fewshot_splitting.svg)
-
 ```bash
 python preprocess/create_splits.py \
     --dataset_csv data/brain_dataset.csv \
     --splits_dir  data/splits \
-    --num_folds   6 \
+    --num_folds   4 \
     --val_size    22 \
     --n_fewshot_repeats 1
 ```
@@ -138,7 +135,7 @@ python main.py \
     --seed         42
 ```
 
-This runs 6-fold cross-validation, evaluates each fold's test set with a weighted
+This runs 4-fold cross-validation, evaluates each fold's test set with a weighted
 ensemble of the top-5 snapshots and test-time augmentation, and writes one
 `fold_X.pth` checkpoint plus a `summary.json` report to `results/run_seed42/checkpoints/`.
 
