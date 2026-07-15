@@ -13,7 +13,7 @@ Each patient case is treated as a *bag* of slice-level feature vectors (extracte
 offline, by a frozen visual encoder). CASA-MIL extends a cosine-similarity MIL baseline
 with a visual alignment adapter and a clinical logic gate:
 
-![Base model vs. proposed CASA-MIL model](assets/model_comparison.png)
+![Base model vs. proposed CASA-MIL model](assets/model_comparison.jpg)
 
 At training time, CASA-MIL:
 
@@ -24,25 +24,25 @@ At training time, CASA-MIL:
 3. **Visual Adapter** — a lightweight bottleneck MLP (`d → d/8 → d`) refining
    per-slice features after self-attention.
 
-   ![Visual adapter detail](assets/visual_adapter_detail.png)
+   ![Visual adapter detail](assets/visual_adapter_detail.jpg)
 
 4. **Semantic-guided Attention** — one attention scorer per class, whose logits are
    biased by the cosine similarity between slice features and learnable text anchors
    (a frozen CLIP text embedding plus a small trainable per-class shift).
 
-   ![Semantic-guided attention detail](assets/semantic_attention_detail.png)
+   ![Semantic-guided attention detail](assets/semantic_attention_detail.jpg)
 
 5. **Clinical Logic Gate** — a parameter-free constraint that suppresses disease
    probabilities whenever the `Normal` class is predicted:
    `P(disease) = P(disease) × (1 − P(Normal))`.
 
-   ![Clinical logic gate example](assets/clinical_logic_gate_example.png)
+   ![Clinical logic gate example](assets/clinical_logic_gate_example.jpg)
 
 6. **Focal loss** plus a clinical consistency penalty for training.
 
 ## Pipeline
 
-![Pipeline overview](assets/pipeline_overview.png)
+![Pipeline overview](assets/pipeline_overview.jpg)
 
 ## Repository structure
 
