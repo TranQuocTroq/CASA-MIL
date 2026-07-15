@@ -55,7 +55,7 @@ CASA_MIL/
 ├── main.py                      # Training + cross-validation entry point
 ├── models/
 │   └── casa_mil.py               # CASA-MIL architecture and loss
-├── datasets/
+├── mil_datasets/
 │   └── bag_dataset.py            # MIL bag dataset loader
 ├── utils/
 │   ├── core_utils.py             # Training loop, EMA, TTA inference

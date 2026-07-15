@@ -31,7 +31,7 @@ from sklearn.metrics import roc_auc_score
 warnings.filterwarnings("ignore")
 sys.path.insert(0, os.getcwd())
 
-from datasets.bag_dataset import BagDataset
+from mil_datasets.bag_dataset import BagDataset
 from models.casa_mil import CASA_MIL
 from utils.core_utils import train_loop, predict_with_tta
 from utils.eval_utils import compute_metrics, find_optimal_thresholds
