@@ -1,5 +1,8 @@
 # CASA-MIL: Cross-modal Attention Semantic-Aligned Multiple Instance Learning
 
+[![Watch Demo on YouTube](https://img.shields.io/badge/YouTube-Watch%20Demo-red?style=for-the-badge&logo=youtube)](https://youtu.be/gsW3Ix-EyuQ)
+> 🎬 **Video Demo:** [https://youtu.be/gsW3Ix-EyuQ](https://youtu.be/gsW3Ix-EyuQ)
+
 CASA-MIL is a multi-label, few-shot classification framework for brain MRI. It combines a
 **Multiple Instance Learning (MIL)** formulation over 2-D FLAIR slices with **CLIP-style
 text anchors** for each pathology class, so the model can be trained with very few labeled
