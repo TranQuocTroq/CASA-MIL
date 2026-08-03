@@ -12,7 +12,7 @@ Target classes: `Normal`, `WMH`, `Atrophy`, `Old_Lesion`, `Special`.
 
 ## Pipeline
 
-![Pipeline overview](assets/pipeline_overview.jpg)
+![Pipeline overview](assets/pipeline_overview.png)
 
 ## How it works
 
