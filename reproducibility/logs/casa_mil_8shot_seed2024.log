@@ -1,0 +1,237 @@
+# CASA-MIL | 8-shot | seed 2024 | Kaggle Tesla T4
+
+Checkpoints will be saved to: /kaggle/working/results_v2/8shot/run_seed2024/checkpoints
+Folds: 4
+Text anchors: torch.Size([5, 768])
+
+============================================================
+Fold 1 / 4
+Train: 29 | Val: 12 | Test: 21
+Feature dim: 768
+
+[Fold 1] max_epochs=50 | lr=1e-04
+  Ep01 | loss=0.400 | val_loss=0.489 | AUC=0.6039 | F1=0.6641 | BACC=0.7263 | * Best (score=0.6651)
+  Ep02 | loss=0.330 | val_loss=0.403 | AUC=0.5862 | F1=0.6641 | BACC=0.7263 | patience 1/15
+  Ep03 | loss=0.326 | val_loss=0.363 | AUC=0.5906 | F1=0.6717 | BACC=0.7294 | patience 2/15
+  Ep04 | loss=0.318 | val_loss=0.344 | AUC=0.6232 | F1=0.6904 | BACC=0.7383 | * Best (score=0.6808)
+  Ep05 | loss=0.316 | val_loss=0.334 | AUC=0.6471 | F1=0.6830 | BACC=0.7440 | * Best (score=0.6956)
+  Ep06 | loss=0.309 | val_loss=0.328 | AUC=0.6565 | F1=0.7012 | BACC=0.7583 | * Best (score=0.7074)
+  Ep07 | loss=0.302 | val_loss=0.324 | AUC=0.6687 | F1=0.7012 | BACC=0.7583 | * Best (score=0.7135)
+  Ep08 | loss=0.299 | val_loss=0.319 | AUC=0.6669 | F1=0.6978 | BACC=0.7806 | * Best (score=0.7237)
+  Ep09 | loss=0.290 | val_loss=0.315 | AUC=0.6787 | F1=0.6912 | BACC=0.7694 | * Best (score=0.7241)
+  Ep10 | loss=0.281 | val_loss=0.309 | AUC=0.7002 | F1=0.6978 | BACC=0.7806 | * Best (score=0.7404)
+  Ep11 | loss=0.268 | val_loss=0.303 | AUC=0.7194 | F1=0.7055 | BACC=0.7917 | * Best (score=0.7556)
+  Ep12 | loss=0.263 | val_loss=0.295 | AUC=0.7120 | F1=0.7055 | BACC=0.7917 | patience 1/15
+  Ep13 | loss=0.245 | val_loss=0.288 | AUC=0.7046 | F1=0.7055 | BACC=0.7917 | patience 2/15
+  Ep14 | loss=0.224 | val_loss=0.280 | AUC=0.6961 | F1=0.7055 | BACC=0.7917 | patience 3/15
+  Ep15 | loss=0.214 | val_loss=0.272 | AUC=0.7097 | F1=0.7232 | BACC=0.8042 | * Best (score=0.7569)
+  Ep16 | loss=0.201 | val_loss=0.266 | AUC=0.7301 | F1=0.7278 | BACC=0.7875 | * Best (score=0.7588)
+  Ep17 | loss=0.205 | val_loss=0.263 | AUC=0.7431 | F1=0.7378 | BACC=0.8208 | * Best (score=0.7819)
+  Ep18 | loss=0.194 | val_loss=0.261 | AUC=0.7431 | F1=0.7378 | BACC=0.8208 | patience 1/15
+  Ep19 | loss=0.203 | val_loss=0.256 | AUC=0.7505 | F1=0.7378 | BACC=0.8208 | * Best (score=0.7856)
+  Ep20 | loss=0.178 | val_loss=0.255 | AUC=0.7505 | F1=0.7378 | BACC=0.8208 | patience 1/15
+  Ep21 | loss=0.179 | val_loss=0.256 | AUC=0.7505 | F1=0.7378 | BACC=0.8208 | patience 2/15
+  Ep22 | loss=0.173 | val_loss=0.259 | AUC=0.7505 | F1=0.7378 | BACC=0.8208 | patience 3/15
+  Ep23 | loss=0.174 | val_loss=0.263 | AUC=0.7431 | F1=0.7378 | BACC=0.8208 | patience 4/15
+  Ep24 | loss=0.174 | val_loss=0.265 | AUC=0.7368 | F1=0.7200 | BACC=0.8083 | patience 5/15
+  Ep25 | loss=0.156 | val_loss=0.268 | AUC=0.7294 | F1=0.7200 | BACC=0.8083 | patience 6/15
+  Ep26 | loss=0.162 | val_loss=0.273 | AUC=0.7356 | F1=0.7314 | BACC=0.8083 | patience 7/15
+  Ep27 | loss=0.165 | val_loss=0.274 | AUC=0.7356 | F1=0.7314 | BACC=0.8083 | patience 8/15
+  Ep28 | loss=0.155 | val_loss=0.277 | AUC=0.7231 | F1=0.7314 | BACC=0.8083 | patience 9/15
+  Ep29 | loss=0.153 | val_loss=0.276 | AUC=0.7361 | F1=0.7314 | BACC=0.8083 | patience 10/15
+  Ep30 | loss=0.162 | val_loss=0.279 | AUC=0.7361 | F1=0.7314 | BACC=0.8083 | patience 11/15
+  Ep31 | loss=0.140 | val_loss=0.280 | AUC=0.7225 | F1=0.7314 | BACC=0.8083 | patience 12/15
+  Ep32 | loss=0.158 | val_loss=0.279 | AUC=0.7299 | F1=0.7314 | BACC=0.8083 | patience 13/15
+  Ep33 | loss=0.177 | val_loss=0.280 | AUC=0.7299 | F1=0.7314 | BACC=0.8083 | patience 14/15
+  Ep34 | loss=0.164 | val_loss=0.276 | AUC=0.7435 | F1=0.7405 | BACC=0.8194 | patience 15/15
+  [saved] fold_0.pth  AUC=0.7505  BACC=0.8208
+Val thresholds: ['0.084', '0.592', '0.442', '0.583', '0.395']
+Fold 1 test: AUC=0.7480 | F1=0.5094 | BACC=0.6855
+
+============================================================
+Fold 2 / 4
+Train: 30 | Val: 12 | Test: 20
+Feature dim: 768
+
+[Fold 2] max_epochs=50 | lr=1e-04
+  Ep01 | loss=0.381 | val_loss=0.465 | AUC=0.5525 | F1=0.6076 | BACC=0.6483 | * Best (score=0.6004)
+  Ep02 | loss=0.329 | val_loss=0.384 | AUC=0.5767 | F1=0.6010 | BACC=0.6458 | * Best (score=0.6113)
+  Ep03 | loss=0.321 | val_loss=0.351 | AUC=0.5941 | F1=0.6143 | BACC=0.6583 | * Best (score=0.6262)
+  Ep04 | loss=0.317 | val_loss=0.337 | AUC=0.6512 | F1=0.6500 | BACC=0.6958 | * Best (score=0.6735)
+  Ep05 | loss=0.312 | val_loss=0.329 | AUC=0.6799 | F1=0.6288 | BACC=0.7183 | * Best (score=0.6991)
+  Ep06 | loss=0.304 | val_loss=0.325 | AUC=0.7281 | F1=0.6544 | BACC=0.7486 | * Best (score=0.7384)
+  Ep07 | loss=0.302 | val_loss=0.320 | AUC=0.7373 | F1=0.6821 | BACC=0.7803 | * Best (score=0.7588)
+  Ep08 | loss=0.296 | val_loss=0.316 | AUC=0.7129 | F1=0.7011 | BACC=0.7914 | patience 1/15
+  Ep09 | loss=0.288 | val_loss=0.311 | AUC=0.7314 | F1=0.7111 | BACC=0.8081 | * Best (score=0.7697)
+  Ep10 | loss=0.281 | val_loss=0.306 | AUC=0.7488 | F1=0.7111 | BACC=0.8081 | * Best (score=0.7784)
+  Ep11 | loss=0.271 | val_loss=0.299 | AUC=0.7543 | F1=0.7092 | BACC=0.8081 | * Best (score=0.7812)
+  Ep12 | loss=0.257 | val_loss=0.291 | AUC=0.7617 | F1=0.7089 | BACC=0.7967 | patience 1/15
+  Ep13 | loss=0.260 | val_loss=0.283 | AUC=0.7561 | F1=0.7143 | BACC=0.8033 | patience 2/15
+  Ep14 | loss=0.243 | val_loss=0.275 | AUC=0.7561 | F1=0.7143 | BACC=0.8033 | patience 3/15
+  Ep15 | loss=0.246 | val_loss=0.266 | AUC=0.7455 | F1=0.7195 | BACC=0.7978 | patience 4/15
+  Ep16 | loss=0.233 | val_loss=0.259 | AUC=0.7455 | F1=0.7195 | BACC=0.7978 | patience 5/15
+  Ep17 | loss=0.223 | val_loss=0.253 | AUC=0.7566 | F1=0.7195 | BACC=0.7978 | patience 6/15
+  Ep18 | loss=0.223 | val_loss=0.249 | AUC=0.7566 | F1=0.7195 | BACC=0.7978 | patience 7/15
+  Ep19 | loss=0.227 | val_loss=0.248 | AUC=0.7633 | F1=0.7081 | BACC=0.7978 | patience 8/15
+  Ep20 | loss=0.216 | val_loss=0.247 | AUC=0.7497 | F1=0.6914 | BACC=0.7867 | patience 9/15
+  Ep21 | loss=0.198 | val_loss=0.245 | AUC=0.7671 | F1=0.7181 | BACC=0.7867 | patience 10/15
+  Ep22 | loss=0.201 | val_loss=0.243 | AUC=0.7989 | F1=0.7492 | BACC=0.8192 | * Best (score=0.8090)
+  Ep23 | loss=0.199 | val_loss=0.241 | AUC=0.8014 | F1=0.7419 | BACC=0.8092 | patience 1/15
+  Ep24 | loss=0.186 | val_loss=0.242 | AUC=0.8014 | F1=0.7419 | BACC=0.8092 | patience 2/15
+  Ep25 | loss=0.203 | val_loss=0.242 | AUC=0.8051 | F1=0.7403 | BACC=0.8167 | * Best (score=0.8109)
+  Ep26 | loss=0.188 | val_loss=0.242 | AUC=0.7996 | F1=0.7342 | BACC=0.8167 | patience 1/15
+  Ep27 | loss=0.187 | val_loss=0.241 | AUC=0.8025 | F1=0.7314 | BACC=0.8067 | patience 2/15
+  Ep28 | loss=0.175 | val_loss=0.241 | AUC=0.7988 | F1=0.7356 | BACC=0.7967 | patience 3/15
+  Ep29 | loss=0.189 | val_loss=0.241 | AUC=0.8088 | F1=0.7356 | BACC=0.7967 | patience 4/15
+  Ep30 | loss=0.193 | val_loss=0.242 | AUC=0.8213 | F1=0.7356 | BACC=0.7967 | patience 5/15
+  Ep31 | loss=0.180 | val_loss=0.241 | AUC=0.8213 | F1=0.7356 | BACC=0.7967 | patience 6/15
+  Ep32 | loss=0.180 | val_loss=0.242 | AUC=0.8257 | F1=0.7429 | BACC=0.7967 | * Best (score=0.8112)
+  Ep33 | loss=0.174 | val_loss=0.241 | AUC=0.8157 | F1=0.7429 | BACC=0.7967 | patience 1/15
+  Ep34 | loss=0.192 | val_loss=0.240 | AUC=0.8213 | F1=0.7429 | BACC=0.7967 | patience 2/15
+  Ep35 | loss=0.181 | val_loss=0.239 | AUC=0.8213 | F1=0.7543 | BACC=0.8189 | * Best (score=0.8201)
+  Ep36 | loss=0.174 | val_loss=0.239 | AUC=0.8287 | F1=0.7543 | BACC=0.8189 | * Best (score=0.8238)
+  Ep37 | loss=0.159 | val_loss=0.239 | AUC=0.8287 | F1=0.7543 | BACC=0.8189 | patience 1/15
+  Ep38 | loss=0.155 | val_loss=0.240 | AUC=0.8213 | F1=0.7543 | BACC=0.8189 | patience 2/15
+  Ep39 | loss=0.159 | val_loss=0.241 | AUC=0.8213 | F1=0.7543 | BACC=0.8189 | patience 3/15
+  Ep40 | loss=0.166 | val_loss=0.241 | AUC=0.8213 | F1=0.7543 | BACC=0.8189 | patience 4/15
+  Ep41 | loss=0.164 | val_loss=0.241 | AUC=0.8213 | F1=0.7543 | BACC=0.8189 | patience 5/15
+  Ep42 | loss=0.158 | val_loss=0.241 | AUC=0.8213 | F1=0.7543 | BACC=0.8189 | patience 6/15
+  Ep43 | loss=0.168 | val_loss=0.241 | AUC=0.8213 | F1=0.7543 | BACC=0.8189 | patience 7/15
+  Ep44 | loss=0.171 | val_loss=0.242 | AUC=0.8213 | F1=0.7543 | BACC=0.8189 | patience 8/15
+  Ep45 | loss=0.165 | val_loss=0.242 | AUC=0.8275 | F1=0.7606 | BACC=0.8314 | * Best (score=0.8295)
+  Ep46 | loss=0.166 | val_loss=0.242 | AUC=0.8275 | F1=0.7606 | BACC=0.8314 | patience 1/15
+  Ep47 | loss=0.158 | val_loss=0.242 | AUC=0.8338 | F1=0.7670 | BACC=0.8439 | * Best (score=0.8388)
+  Ep48 | loss=0.172 | val_loss=0.242 | AUC=0.8338 | F1=0.7670 | BACC=0.8439 | patience 1/15
+  Ep49 | loss=0.152 | val_loss=0.242 | AUC=0.8338 | F1=0.7670 | BACC=0.8439 | patience 2/15
+  Ep50 | loss=0.166 | val_loss=0.242 | AUC=0.8338 | F1=0.7670 | BACC=0.8439 | patience 3/15
+  [saved] fold_1.pth  AUC=0.8338  BACC=0.8439
+Val thresholds: ['0.040', '0.405', '0.309', '0.523', '0.407']
+Fold 2 test: AUC=0.7128 | F1=0.5983 | BACC=0.7197
+
+============================================================
+Fold 3 / 4
+Train: 32 | Val: 10 | Test: 20
+Feature dim: 768
+
+[Fold 3] max_epochs=50 | lr=1e-04
+  Ep01 | loss=0.361 | val_loss=0.488 | AUC=0.3673 | F1=0.5650 | BACC=0.5851 | * Best (score=0.4762)
+  Ep02 | loss=0.323 | val_loss=0.393 | AUC=0.4167 | F1=0.5823 | BACC=0.6060 | * Best (score=0.5113)
+  Ep03 | loss=0.319 | val_loss=0.354 | AUC=0.4762 | F1=0.5937 | BACC=0.6143 | * Best (score=0.5452)
+  Ep04 | loss=0.312 | val_loss=0.336 | AUC=0.5065 | F1=0.6026 | BACC=0.6268 | * Best (score=0.5667)
+  Ep05 | loss=0.306 | val_loss=0.326 | AUC=0.5893 | F1=0.6361 | BACC=0.7137 | * Best (score=0.6515)
+  Ep06 | loss=0.299 | val_loss=0.319 | AUC=0.5560 | F1=0.6361 | BACC=0.7137 | patience 1/15
+  Ep07 | loss=0.289 | val_loss=0.313 | AUC=0.5435 | F1=0.6012 | BACC=0.6762 | patience 2/15
+  Ep08 | loss=0.284 | val_loss=0.307 | AUC=0.5833 | F1=0.6212 | BACC=0.7048 | patience 3/15
+  Ep09 | loss=0.267 | val_loss=0.302 | AUC=0.5929 | F1=0.6212 | BACC=0.7048 | patience 4/15
+  Ep10 | loss=0.265 | val_loss=0.296 | AUC=0.5845 | F1=0.6091 | BACC=0.6881 | patience 5/15
+  Ep11 | loss=0.255 | val_loss=0.292 | AUC=0.5899 | F1=0.6180 | BACC=0.7173 | * Best (score=0.6536)
+  Ep12 | loss=0.238 | val_loss=0.288 | AUC=0.6143 | F1=0.6185 | BACC=0.7065 | * Best (score=0.6604)
+  Ep13 | loss=0.229 | val_loss=0.287 | AUC=0.6363 | F1=0.6237 | BACC=0.7161 | * Best (score=0.6762)
+  Ep14 | loss=0.233 | val_loss=0.288 | AUC=0.6363 | F1=0.6298 | BACC=0.7494 | * Best (score=0.6929)
+  Ep15 | loss=0.225 | val_loss=0.290 | AUC=0.6250 | F1=0.6400 | BACC=0.7512 | patience 1/15
+  Ep16 | loss=0.210 | val_loss=0.295 | AUC=0.6405 | F1=0.6410 | BACC=0.7619 | * Best (score=0.7012)
+  Ep17 | loss=0.198 | val_loss=0.302 | AUC=0.6417 | F1=0.6467 | BACC=0.7667 | * Best (score=0.7042)
+  Ep18 | loss=0.207 | val_loss=0.309 | AUC=0.6417 | F1=0.6600 | BACC=0.7762 | * Best (score=0.7089)
+  Ep19 | loss=0.181 | val_loss=0.318 | AUC=0.6417 | F1=0.6600 | BACC=0.7762 | patience 1/15
+  Ep20 | loss=0.190 | val_loss=0.329 | AUC=0.6333 | F1=0.6600 | BACC=0.7762 | patience 2/15
+  Ep21 | loss=0.193 | val_loss=0.341 | AUC=0.6208 | F1=0.6600 | BACC=0.7762 | patience 3/15
+  Ep22 | loss=0.184 | val_loss=0.351 | AUC=0.6208 | F1=0.6600 | BACC=0.7762 | patience 4/15
+  Ep23 | loss=0.181 | val_loss=0.362 | AUC=0.6333 | F1=0.6743 | BACC=0.7887 | * Best (score=0.7110)
+  Ep24 | loss=0.177 | val_loss=0.368 | AUC=0.6250 | F1=0.6743 | BACC=0.7887 | patience 1/15
+  Ep25 | loss=0.170 | val_loss=0.373 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 2/15
+  Ep26 | loss=0.194 | val_loss=0.373 | AUC=0.6250 | F1=0.6743 | BACC=0.7887 | patience 3/15
+  Ep27 | loss=0.205 | val_loss=0.380 | AUC=0.6250 | F1=0.6743 | BACC=0.7887 | patience 4/15
+  Ep28 | loss=0.184 | val_loss=0.385 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 5/15
+  Ep29 | loss=0.179 | val_loss=0.386 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 6/15
+  Ep30 | loss=0.183 | val_loss=0.392 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 7/15
+  Ep31 | loss=0.178 | val_loss=0.396 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 8/15
+  Ep32 | loss=0.169 | val_loss=0.398 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 9/15
+  Ep33 | loss=0.185 | val_loss=0.398 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 10/15
+  Ep34 | loss=0.162 | val_loss=0.399 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 11/15
+  Ep35 | loss=0.159 | val_loss=0.401 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 12/15
+  Ep36 | loss=0.155 | val_loss=0.399 | AUC=0.6155 | F1=0.6610 | BACC=0.7792 | patience 13/15
+  Ep37 | loss=0.178 | val_loss=0.397 | AUC=0.6280 | F1=0.6610 | BACC=0.7792 | patience 14/15
+  Ep38 | loss=0.147 | val_loss=0.396 | AUC=0.6280 | F1=0.6610 | BACC=0.7792 | patience 15/15
+  [saved] fold_2.pth  AUC=0.6333  BACC=0.7887
+Val thresholds: ['0.059', '0.418', '0.405', '0.447', '0.308']
+Fold 3 test: AUC=0.6737 | F1=0.6095 | BACC=0.6981
+
+============================================================
+Fold 4 / 4
+Train: 29 | Val: 13 | Test: 20
+Feature dim: 768
+
+[Fold 4] max_epochs=50 | lr=1e-04
+  Ep01 | loss=0.363 | val_loss=0.504 | AUC=0.3444 | F1=0.5395 | BACC=0.5567 | * Best (score=0.4505)
+  Ep02 | loss=0.340 | val_loss=0.398 | AUC=0.3685 | F1=0.5536 | BACC=0.5567 | * Best (score=0.4626)
+  Ep03 | loss=0.332 | val_loss=0.354 | AUC=0.4343 | F1=0.5834 | BACC=0.5842 | * Best (score=0.5092)
+  Ep04 | loss=0.326 | val_loss=0.336 | AUC=0.4983 | F1=0.6067 | BACC=0.6264 | * Best (score=0.5623)
+  Ep05 | loss=0.322 | val_loss=0.328 | AUC=0.5847 | F1=0.6597 | BACC=0.6986 | * Best (score=0.6416)
+  Ep06 | loss=0.314 | val_loss=0.323 | AUC=0.6546 | F1=0.6764 | BACC=0.7047 | * Best (score=0.6797)
+  Ep07 | loss=0.315 | val_loss=0.319 | AUC=0.7109 | F1=0.7265 | BACC=0.7836 | * Best (score=0.7472)
+  Ep08 | loss=0.311 | val_loss=0.315 | AUC=0.7521 | F1=0.7394 | BACC=0.7961 | * Best (score=0.7741)
+  Ep09 | loss=0.303 | val_loss=0.312 | AUC=0.7717 | F1=0.7545 | BACC=0.8086 | * Best (score=0.7901)
+  Ep10 | loss=0.297 | val_loss=0.307 | AUC=0.7870 | F1=0.7841 | BACC=0.8183 | * Best (score=0.8027)
+  Ep11 | loss=0.294 | val_loss=0.303 | AUC=0.8098 | F1=0.7873 | BACC=0.8250 | * Best (score=0.8174)
+  Ep12 | loss=0.292 | val_loss=0.298 | AUC=0.7946 | F1=0.7627 | BACC=0.8083 | patience 1/15
+  Ep13 | loss=0.282 | val_loss=0.293 | AUC=0.7975 | F1=0.7552 | BACC=0.8150 | patience 2/15
+  Ep14 | loss=0.274 | val_loss=0.287 | AUC=0.7975 | F1=0.7552 | BACC=0.8150 | patience 3/15
+  Ep15 | loss=0.270 | val_loss=0.280 | AUC=0.8175 | F1=0.7786 | BACC=0.8450 | * Best (score=0.8312)
+  Ep16 | loss=0.258 | val_loss=0.273 | AUC=0.8175 | F1=0.7786 | BACC=0.8317 | patience 1/15
+  Ep17 | loss=0.255 | val_loss=0.266 | AUC=0.8241 | F1=0.7786 | BACC=0.8317 | patience 2/15
+  Ep18 | loss=0.249 | val_loss=0.258 | AUC=0.8289 | F1=0.7786 | BACC=0.8317 | patience 3/15
+  Ep19 | loss=0.235 | val_loss=0.251 | AUC=0.8289 | F1=0.7786 | BACC=0.8317 | patience 4/15
+  Ep20 | loss=0.240 | val_loss=0.243 | AUC=0.8289 | F1=0.7786 | BACC=0.8317 | patience 5/15
+  Ep21 | loss=0.226 | val_loss=0.238 | AUC=0.8289 | F1=0.7786 | BACC=0.8317 | patience 6/15
+  Ep22 | loss=0.223 | val_loss=0.233 | AUC=0.8289 | F1=0.7786 | BACC=0.8317 | patience 7/15
+  Ep23 | loss=0.211 | val_loss=0.229 | AUC=0.8222 | F1=0.7652 | BACC=0.8350 | patience 8/15
+  Ep24 | loss=0.206 | val_loss=0.225 | AUC=0.8241 | F1=0.7652 | BACC=0.8350 | patience 9/15
+  Ep25 | loss=0.201 | val_loss=0.222 | AUC=0.8175 | F1=0.7761 | BACC=0.8450 | patience 10/15
+  Ep26 | loss=0.197 | val_loss=0.220 | AUC=0.8175 | F1=0.7761 | BACC=0.8450 | patience 11/15
+  Ep27 | loss=0.193 | val_loss=0.218 | AUC=0.8108 | F1=0.7652 | BACC=0.8350 | patience 12/15
+  Ep28 | loss=0.207 | val_loss=0.216 | AUC=0.8241 | F1=0.7652 | BACC=0.8350 | patience 13/15
+  Ep29 | loss=0.183 | val_loss=0.215 | AUC=0.8375 | F1=0.7652 | BACC=0.8350 | * Best (score=0.8362)
+  Ep30 | loss=0.187 | val_loss=0.213 | AUC=0.8441 | F1=0.7704 | BACC=0.8317 | * Best (score=0.8379)
+  Ep31 | loss=0.190 | val_loss=0.212 | AUC=0.8575 | F1=0.7895 | BACC=0.8417 | * Best (score=0.8496)
+  Ep32 | loss=0.178 | val_loss=0.211 | AUC=0.8563 | F1=0.7958 | BACC=0.8556 | * Best (score=0.8560)
+  Ep33 | loss=0.184 | val_loss=0.211 | AUC=0.8563 | F1=0.7958 | BACC=0.8556 | patience 1/15
+  Ep34 | loss=0.169 | val_loss=0.212 | AUC=0.8563 | F1=0.7958 | BACC=0.8556 | patience 2/15
+  Ep35 | loss=0.172 | val_loss=0.212 | AUC=0.8563 | F1=0.7958 | BACC=0.8556 | patience 3/15
+  Ep36 | loss=0.169 | val_loss=0.214 | AUC=0.8563 | F1=0.7958 | BACC=0.8556 | patience 4/15
+  Ep37 | loss=0.175 | val_loss=0.215 | AUC=0.8497 | F1=0.7958 | BACC=0.8556 | patience 5/15
+  Ep38 | loss=0.165 | val_loss=0.216 | AUC=0.8497 | F1=0.7958 | BACC=0.8556 | patience 6/15
+  Ep39 | loss=0.167 | val_loss=0.216 | AUC=0.8497 | F1=0.7958 | BACC=0.8556 | patience 7/15
+  Ep40 | loss=0.170 | val_loss=0.217 | AUC=0.8497 | F1=0.7958 | BACC=0.8556 | patience 8/15
+  Ep41 | loss=0.170 | val_loss=0.218 | AUC=0.8497 | F1=0.7958 | BACC=0.8556 | patience 9/15
+  Ep42 | loss=0.166 | val_loss=0.218 | AUC=0.8497 | F1=0.7958 | BACC=0.8556 | patience 10/15
+  Ep43 | loss=0.162 | val_loss=0.220 | AUC=0.8497 | F1=0.7958 | BACC=0.8556 | patience 11/15
+  Ep44 | loss=0.164 | val_loss=0.221 | AUC=0.8563 | F1=0.7958 | BACC=0.8556 | patience 12/15
+  Ep45 | loss=0.154 | val_loss=0.222 | AUC=0.8563 | F1=0.7958 | BACC=0.8556 | patience 13/15
+  Ep46 | loss=0.169 | val_loss=0.222 | AUC=0.8563 | F1=0.7958 | BACC=0.8689 | * Best (score=0.8626)
+  Ep47 | loss=0.164 | val_loss=0.223 | AUC=0.8630 | F1=0.8125 | BACC=0.8789 | * Best (score=0.8710)
+  Ep48 | loss=0.164 | val_loss=0.224 | AUC=0.8563 | F1=0.8125 | BACC=0.8789 | patience 1/15
+  Ep49 | loss=0.159 | val_loss=0.225 | AUC=0.8563 | F1=0.8125 | BACC=0.8789 | patience 2/15
+  Ep50 | loss=0.160 | val_loss=0.226 | AUC=0.8563 | F1=0.8125 | BACC=0.8789 | patience 3/15
+  [saved] fold_3.pth  AUC=0.8630  BACC=0.8789
+Val thresholds: ['0.062', '0.190', '0.636', '0.335', '0.409']
+Fold 4 test: AUC=0.7402 | F1=0.6066 | BACC=0.6853
+
+============================================================
+Global test results (val thresholds per fold)
+  AUC  : 0.7082
+  F1   : 0.5950
+  BACC : 0.7009
+
+Per-fold averages
+  AUC  : 0.7187 +/- 0.0291
+  F1   : 0.5810 +/- 0.0415
+  BACC : 0.6971 +/- 0.0140
+
+Summary saved: /kaggle/working/results_v2/8shot/run_seed2024/checkpoints/summary.json
+
+Checkpoints saved (4 folds):
+  /kaggle/working/results_v2/8shot/run_seed2024/checkpoints/fold_0.pth
+  /kaggle/working/results_v2/8shot/run_seed2024/checkpoints/fold_1.pth
+  /kaggle/working/results_v2/8shot/run_seed2024/checkpoints/fold_2.pth
+  /kaggle/working/results_v2/8shot/run_seed2024/checkpoints/fold_3.pth
+[done] 8-shot seed 2024: 9.4 phút

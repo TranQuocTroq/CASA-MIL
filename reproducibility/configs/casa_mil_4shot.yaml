@@ -1,0 +1,42 @@
+# CASA-MIL, 4-shot BrainSAIL configuration used for the 5-seed results in results/
+# Code: https://github.com/TranQuocTroq/CASA-MIL (commit a2ab83a)
+method: CASA-MIL
+setting: 4-shot
+data:
+  features: UniMed-CLIP ViT-L/14 slice features (frozen, float32), one tensor per case
+  text_anchors: text_anchors_brain_5class_header_final.pt   # 5 x 768, mean-removed
+  label_cols: [Normal, WMH, Atrophy, Old_Lesion, Special]
+  split_dir: splits/4shot                              # split_0.csv ... split_3.csv
+cross_validation:
+  num_folds: 4
+  seeds: [42, 123, 999, 2024, 777]
+  seed_controls: model initialisation, augmentation and TTA noise
+  support_set: fixed per fold (shared by all seeds); 4-shot support set is a subset of 8-shot
+training:
+  max_epochs: 50
+  lr_base: 1.0e-4
+  optimizer: AdamW, weight_decay 0.01
+  lr_multipliers: {prompt_shift: 0.1, transformer: 0.5, visual_adapter: 0.8, attention_scorers: 1.2, text_projection: 0.5}
+  scheduler: CosineAnnealingLR (eta_min 1.0e-6)
+  early_stopping_patience: 15
+  model_selection_score: 0.5 * val_AUC + 0.5 * val_BACC
+  ema_decay: 0.99
+  grad_clip_norm: 1.0
+  loss: focal (alpha 0.25, gamma 2.0) + 0.3 * clinical consistency penalty
+augmentation:
+  slice_permutation_prob: 0.5
+  slice_subsampling: {prob: 0.3, keep_ratio: [0.7, 0.9]}
+  feature_noise_std: 0.01
+model:
+  dropout: 0.3
+  transformer: {layers: 1, heads: 4, ffn_dim: 192}
+  attention_score_noise_std: 0.05
+  temperature: 2.5
+  logit_scale: 3.5
+  clinical_gate: P_disease * (1 - P_Normal)
+inference:
+  snapshot_ensemble: top-5 epochs by validation score, weighted by score
+  n_tta: 20
+  tta_noise_std: 0.01
+  thresholds: per class, tuned on validation predictions only (max F1); 0.5 if no positives
+hardware: Kaggle, NVIDIA Tesla T4

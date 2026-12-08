@@ -16,6 +16,10 @@ weights/
 *.csv
 !data/**/.gitkeep
 
+# Reproducibility materials (de-identified splits, configs, per-run results, logs)
+!reproducibility/
+!reproducibility/**
+
 # OS / editor
 .DS_Store
 .idea/

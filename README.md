@@ -50,22 +50,22 @@ section below).
 
 ## Results
 
-Main results on BrainSAIL (frozen UniMedCLIP ViT-L/14 features, patient-level 4-fold
-cross-validation, mean over 3 seeds):
+Results of the code in this repository on BrainSAIL (frozen UniMedCLIP ViT-L/14 features,
+patient-level 4-fold cross-validation, 5 seeds: 42, 123, 999, 2024, 777). The 4 test folds
+are averaged within each seed; values are mean ± SD across the 5 seed-level averages
+(20 fold–seed runs per setting).
 
 | Setting | AUC | F1 | Balanced ACC |
 |---|---|---|---|
-| 4-shot | 62.97% | 53.41% | 64.04% |
-| 8-shot | 75.76% | 59.11% | 70.43% |
+| 4-shot | 69.42 ± 0.95% | 51.25 ± 1.79% | 62.13 ± 1.11% |
+| 8-shot | 71.53 ± 2.16% | 56.71 ± 1.78% | 67.24 ± 2.25% |
 
-CASA-MIL outperforms established MIL and few-shot baselines (AB-MIL, DS-MIL, TransMIL,
-DTFD-MIL, MHIM-MIL, BiGRU/BiLSTM, MINiT, TOP-MIL, ViLa-MIL) on most metrics in the
-8-shot setting, and leads on F1 at 4-shot. Component ablation shows all three modules
-(CT1 visual adapter, CT2 semantic-guided aggregation, CT3 clinical logic gate)
-contribute cumulative gains over frozen features alone.
+The exact splits and support sets, configuration files, per-run results
+(`fold_by_seed_results.csv`) and the full training log of every run are in
+[`reproducibility/`](reproducibility/REPRODUCIBILITY.md).
 
-Full comparison tables, backbone analysis, cross-source stress test, gate-variant study,
-and anchor-source robustness results are reported in the paper.
+Comparisons with MIL and few-shot baselines, backbone analysis, the cross-source stress
+test, the gate-variant study and anchor-source robustness results are reported in the paper.
 
 ## Limitations
 
@@ -118,6 +118,12 @@ CASA_MIL/
 │   ├── extract_image_features.py # Visual feature extraction
 │   ├── extract_text_anchors.py   # Text anchor extraction
 │   └── create_splits.py          # Few-shot cross-validation splits
+├── reproducibility/             # Splits, configs, per-run results and logs
+│   ├── splits/{4shot,8shot}/     # Fold splits with fixed K-shot support sets
+│   ├── configs/                  # Hyperparameters used for the reported results
+│   ├── results/                  # fold_by_seed_results.csv, summary.csv, ...
+│   ├── logs/                     # Training log of every (shot, seed) run
+│   └── scripts/                  # run_all.py, aggregate_results.py
 └── requirements.txt
 ```
 
@@ -187,9 +193,10 @@ python main.py \
     --dataset_csv  data/brain_dataset.csv \
     --anchor_path  data/text_anchors.pt \
     --results_dir  results/ \
-    --max_epochs   100 \
+    --max_epochs   50 \
     --lr           1e-4 \
-    --patience     25 \
+    --patience     15 \
+    --n_tta        20 \
     --seed         42
 ```
 
@@ -197,12 +204,30 @@ This runs 4-fold cross-validation, evaluates each fold's test set with a weighte
 ensemble of the top-5 snapshots and test-time augmentation, and writes one
 `fold_X.pth` checkpoint plus a `summary.json` report to `results/run_seed42/checkpoints/`.
 
+### 6. Reproduce all reported runs
+
+To re-run the 2 shot settings × 5 seeds with the published splits and settings, then
+rebuild the result tables:
+
+```bash
+python reproducibility/scripts/run_all.py \
+    --split_root   reproducibility/splits \
+    --features_dir data/features/ \
+    --dataset_csv  data/brain_dataset.csv \
+    --anchor_path  data/text_anchors.pt
+python reproducibility/scripts/aggregate_results.py --runs_dir runs --out_dir results_reproduced
+```
+
+See [`reproducibility/REPRODUCIBILITY.md`](reproducibility/REPRODUCIBILITY.md) for details.
+
 ## Notes
 
-- Data (`data/`), trained weights, and results are **not** tracked in this repository —
-  see `.gitignore`. Patient data must never be committed.
-- Random seeds are fixed throughout (dataset splitting, few-shot sampling, and training)
-  for reproducibility.
+- Data (`data/`), trained weights, and local run outputs are **not** tracked in this
+  repository — see `.gitignore`. Patient data must never be committed. The only tracked
+  data files are the de-identified splits and results under `reproducibility/`.
+- Random seeds are fixed throughout. Splits and K-shot support sets are fixed per fold and
+  shared by all seeds; the training seed controls model initialisation, augmentation and
+  test-time-augmentation noise.
 
 ## License
 
